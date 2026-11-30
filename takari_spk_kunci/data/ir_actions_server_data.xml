@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pengganti test otomatis: server action yang dijalankan manual oleh setiap user.
+         Buka Repairs > Orders, centang satu SPK (atau buka form SPK), klik Action (ikon gear) > Cek Akses Hari 1.
+         Server action berjalan dengan hak akses user yang sedang login, jadi hasilnya
+         menunjukkan apa yang benar-benar boleh dilihat dan dilakukan user itu. -->
+    <record id="action_cek_akses_h1" model="ir.actions.server">
+        <field name="name">Cek Akses Hari 1</field>
+        <field name="model_id" ref="repair.model_repair_order"/>
+        <field name="binding_model_id" ref="repair.model_repair_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+user = env.user
+Config = env['spk.approver.config']
+Access = env['ir.model.access']
+configs = Config.search([])
+company_names = sorted(set(configs.mapped('company_id.name')))
+
+lines = [
+    'User login: %s' % user.name,
+    'Perusahaan aktif: %s' % ', '.join(env.companies.mapped('name')),
+    '',
+    '[GROUP]',
+    'Inventory User: %s' % user.has_group('stock.group_stock_user'),
+    'Reviewer: %s' % user.has_group('takari_spk_kunci.group_spk_reviewer'),
+    'Final Approver: %s' % user.has_group('takari_spk_kunci.group_spk_final_approver'),
+    '',
+    '[HAK AKSES SPK APPROVER]',
+    'Boleh baca: %s' % Access.check('spk.approver.config', 'read', False),
+    'Boleh buat: %s' % Access.check('spk.approver.config', 'create', False),
+    'Boleh ubah: %s' % Access.check('spk.approver.config', 'write', False),
+    '',
+    '[RECORD RULE]',
+    'Approver terlihat: %s data' % len(configs),
+    'Dari perusahaan: %s' % (', '.join(company_names) or '-'),
+    'SPK terlihat: %s data' % env['repair.order'].search_count([]),
+    '',
+    '[DATA SPK PER JENIS]',
+]
+for code, label in [('inhouse', 'Inhouse'), ('external', 'External Vendor'), ('storing', 'Storing'), ('extend', 'Extend')]:
+    lines.append('%s: %s' % (label, env['repair.order'].search_count([('spk_type', '=', code)])))
+
+# UserError dipakai supaya hasil tampil sebagai dialog yang mudah dibaca; tidak ada data yang diubah.
+raise UserError('\n'.join(lines))
+        </field>
+    </record>
+</odoo>

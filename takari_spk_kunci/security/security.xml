@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BAGIAN 2 - langkah 1: kategori = satu dropdown "SPK Approval" di form user -->
+    <record id="module_category_spk" model="ir.module.category">
+        <field name="name">SPK Approval</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- Peran "User" memakai group standar Inventory / User (stock.group_stock_user).
+         Reviewer otomatis mendapat semua hak Inventory / User lewat implied_ids. -->
+    <record id="group_spk_reviewer" model="res.groups">
+        <field name="name">Reviewer</field>
+        <field name="category_id" ref="module_category_spk"/>
+        <field name="implied_ids" eval="[Command.link(ref('stock.group_stock_user'))]"/>
+    </record>
+
+    <!-- Final Approver otomatis mendapat semua hak Reviewer -->
+    <record id="group_spk_final_approver" model="res.groups">
+        <field name="name">Final Approver</field>
+        <field name="category_id" ref="module_category_spk"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_spk_reviewer'))]"/>
+    </record>
+
+    <!-- BAGIAN 2 - langkah 4: rule global (tanpa groups) = berlaku untuk semua user.
+         company_ids = perusahaan yang sedang dicentang user di company switcher.
+         Catatan: repair.order sudah punya rule multi-company dari modul repair standar. -->
+    <record id="spk_approver_config_company_rule" model="ir.rule">
+        <field name="name">SPK Approver: multi-company</field>
+        <field name="model_id" ref="model_spk_approver_config"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>
