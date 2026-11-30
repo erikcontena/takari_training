@@ -42,6 +42,7 @@ class TakariVehicle(models.Model):
     def _compute_age(self):
         this_year = fields.Date.today().year
         for rec in self:
+            print("test")
             rec.age = this_year - rec.year if rec.year else 0
 
     @api.depends("ticket_ids")
