@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A3 - rule global multi-company (pola Hari 1) -->
+    <record id="takari_vehicle_company_rule" model="ir.rule">
+        <field name="name">Kendaraan: multi-company</field>
+        <field name="model_id" ref="model_takari_vehicle"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

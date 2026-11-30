@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A4 - list view -->
+    <record id="takari_vehicle_view_list" model="ir.ui.view">
+        <field name="name">takari.vehicle.list</field>
+        <field name="model">takari.vehicle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="brand"/>
+                <field name="vehicle_type"/>
+                <field name="year"/>
+                <field name="odometer"/>
+                <field name="partner_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- A4 - form view, A7 - smart button Inquiry -->
+    <record id="takari_vehicle_view_form" model="ir.ui.view">
+        <field name="name">takari.vehicle.form</field>
+        <field name="model">takari.vehicle</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_tickets" type="object" class="oe_stat_button" icon="fa-life-ring">
+                            <field name="ticket_count" widget="statinfo" string="Inquiry"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="B 1234 XYZ"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="brand"/>
+                            <field name="vehicle_type"/>
+                            <field name="year"/>
+                            <field name="age"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="odometer"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- A5 - search view -->
+    <record id="takari_vehicle_view_search" model="ir.ui.view">
+        <field name="name">takari.vehicle.search</field>
+        <field name="model">takari.vehicle</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="brand"/>
+                <field name="partner_id"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <filter string="Merek" name="group_brand" context="{'group_by': 'brand'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- A5 - action + menu -->
+    <record id="takari_vehicle_action" model="ir.actions.act_window">
+        <field name="name">Kendaraan</field>
+        <field name="res_model">takari.vehicle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="takari_vehicle_menu_root" name="Kendaraan" sequence="60"/>
+    <menuitem id="takari_vehicle_menu" name="Kendaraan" parent="takari_vehicle_menu_root"
+              action="takari_vehicle_action" sequence="10"/>
+</odoo>

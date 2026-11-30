@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_takari_vehicle_user,takari.vehicle user,model_takari_vehicle,base.group_user,1,0,0,0
+access_takari_vehicle_helpdesk,takari.vehicle helpdesk,model_takari_vehicle,helpdesk.group_helpdesk_user,1,1,1,1

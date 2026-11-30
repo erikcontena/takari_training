@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A7 - inherit form Inquiry: kendaraan di bawah pelanggan -->
+    <record id="helpdesk_ticket_view_form_inherit_takari_vehicle" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.inherit.takari.vehicle</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="vehicle_id"/>
+                <field name="vehicle_odometer" invisible="not vehicle_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>
