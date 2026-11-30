@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BAGIAN 1 - langkah 5: form SPK -->
+    <record id="view_repair_order_form_inherit_takari_spk" model="ir.ui.view">
+        <field name="name">repair.order.form.inherit.takari.spk</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="before">
+                <!-- gaya Odoo 17/18: kondisi langsung di atribut, tanpa attrs -->
+                <field name="spk_type" readonly="state != 'draft'"/>
+                <field name="ticket_id" string="Inquiry" readonly="1" invisible="not ticket_id"/>
+            </field>
+            <!-- "tanggal tanpa jam": tipe Datetime standar tetap, hanya tampilannya diubah -->
+            <field name="schedule_date" position="attributes">
+                <attribute name="options">{'show_time': false}</attribute>
+            </field>
+        </field>
+    </record>
+
+    <!-- BAGIAN 1 - langkah 5: list SPK -->
+    <record id="view_repair_order_tree_inherit_takari_spk" model="ir.ui.view">
+        <field name="name">repair.order.list.inherit.takari.spk</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="schedule_date" position="before">
+                <field name="spk_type" optional="show"/>
+                <field name="ticket_id" string="Inquiry" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- BAGIAN 1 - langkah 5: search SPK + Group By jenis -->
+    <record id="view_repair_order_search_inherit_takari_spk" model="ir.ui.view">
+        <field name="name">repair.order.search.inherit.takari.spk</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="ticket_id" string="Inquiry"/>
+                <filter string="SPK Type" name="group_spk_type" context="{'group_by': 'spk_type'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
