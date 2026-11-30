@@ -1,3 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_spk_approver_config_user,spk.approver.config user,model_spk_approver_config,stock.group_stock_user,1,0,0,0
-access_spk_approver_config_manager,spk.approver.config manager,model_spk_approver_config,stock.group_stock_manager,1,1,1,1
